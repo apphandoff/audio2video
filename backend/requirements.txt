@@ -1,0 +1,9 @@
+# Audio2Video native backend (Groq ASR + Codex/Responses + FFmpeg).
+python-dotenv==1.2.2
+Pillow==12.2.0
+fastapi==0.136.1
+uvicorn==0.46.0
+python-multipart==0.0.27
+httpx==0.28.1
+# ZoneInfo needs an IANA database on Windows for the daily channel date.
+tzdata>=2024.1

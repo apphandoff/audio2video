@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="rgb(42 36 30)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Local-first audio to illustrated 16:9 video." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Audio2Video - local story studio</title>
+    <script>
+      (() => {
+        try {
+          // Use the versioned preference so an old light-mode value cannot
+          // resurrect the retired white shell during the first paint.
+          const saved = window.localStorage.getItem('audio2video-theme-v2');
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.style.colorScheme = theme;
+        } catch {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
